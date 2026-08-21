@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - agent/acoustic-scale-validation
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -24,13 +27,6 @@ jobs:
           git lfs install
       - name: Run direct STEP benchmark
         run: python3 scale_validation.py
-      - name: Commit benchmark results
-        run: |
-          git config user.name "scale-validation-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add results
-          git diff --cached --quiet || git commit -m "Add scale validation results"
-          git push origin HEAD:agent/acoustic-scale-validation
       - name: Upload benchmark artifact
         uses: actions/upload-artifact@v4
         with:
