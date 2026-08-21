@@ -1,0 +1,1 @@
+Trigger the direct STEP-parser scale-validation workflow for the public IFC corpus.
